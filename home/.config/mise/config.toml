@@ -5,6 +5,7 @@ minimum_release_age="0h"
 [tools]
 bun = "latest"
 herdr = "latest"
+java = "lts"
 node = "lts"
 pnpm = "latest"
 
