@@ -18,6 +18,7 @@
     "model_parameters": []
   },
   "git_panel": {
+    "tree_view": true,
     "dock": "left"
   },
   "format_on_save": "on",
