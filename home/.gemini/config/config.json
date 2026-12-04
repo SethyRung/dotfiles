@@ -3,6 +3,9 @@
     "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER",
     "enableTerminalSandbox": false,
     "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
-    "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO"
+    "permissionGrantsV2Migrated": true,
+    "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",
+    "remoteControlHostname": "omarchy-hollow-wave",
+    "sandboxEnabledAtV2Migration": true
   }
 }

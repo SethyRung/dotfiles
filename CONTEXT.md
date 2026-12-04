@@ -86,7 +86,7 @@ A Model Context Protocol server. The Workflow list is the Preset `mcp` key; each
 _Avoid_: tool server, plugin, XDG mcp.json as source of truth, hand-maintained per-agent lists, pi-mcp-adapter, mcp-adapter.json
 
 **System Prompt**:
-Shared agent instructions in `src/consts/system-prompt.md`. Bootstrap, Stow, and Sync write them to pi's `APPEND_SYSTEM.md`, Codex's global `AGENTS.md`, and an always-applied rule in Cursor's local `~/.cursor/plugins/local/dotfiles-system-prompt/` plugin, creating missing files including the plugin manifest. These paths are generated files, not Stow templates or plugin symlinks.
+Shared agent instructions in `src/consts/system-prompt.md`. Bootstrap, Stow, and Sync write them to pi's `APPEND_SYSTEM.md`, Codex's global `AGENTS.md`, Antigravity's standalone `~/.gemini/config/AGENTS.md`, and an always-applied rule in Cursor's local `~/.cursor/plugins/local/dotfiles-system-prompt/` plugin, creating missing files including the plugin manifest. These paths are generated files, not Stow templates or plugin symlinks.
 _Avoid_: hand-maintained per-agent instructions, replacing an agent's built-in prompt, Cursor cloud User Rules, Stow templates for generated prompts
 
 **Cursor**:

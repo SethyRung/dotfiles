@@ -15,7 +15,13 @@ const CURSOR_PLUGIN = ".cursor/plugins/local/dotfiles-system-prompt";
 const CURSOR_MANIFEST = `${CURSOR_PLUGIN}/.cursor-plugin/plugin.json`;
 const CURSOR_RULE = `${CURSOR_PLUGIN}/rules/system-prompt.mdc`;
 const LEGACY_CURSOR_RULE = ".cursor/rules/system-prompt.mdc";
-const destinations = [".pi/agent/APPEND_SYSTEM.md", ".codex/AGENTS.md", CURSOR_RULE];
+const ANTIGRAVITY_RULES = ".gemini/config/AGENTS.md";
+const destinations = [
+  ".pi/agent/APPEND_SYSTEM.md",
+  ".codex/AGENTS.md",
+  ANTIGRAVITY_RULES,
+  CURSOR_RULE,
+];
 
 function mirroredPrompt(rel: string, text: string): string {
   if (rel === CURSOR_RULE) {
@@ -96,6 +102,7 @@ test("a missing system prompt source leaves agent instructions unchanged", async
   expect((await run(["stow"], host)).exitCode).toBe(0);
   expect(host.fileContents[`${home}/.pi/agent/APPEND_SYSTEM.md`]).toBe("Existing instructions.\n");
   expect(host.fileExists(`${home}/.codex/AGENTS.md`)).toBe(false);
+  expect(host.fileExists(`${home}/${ANTIGRAVITY_RULES}`)).toBe(false);
   expect(host.fileExists(`${home}/${CURSOR_RULE}`)).toBe(false);
   expect(host.fileExists(`${home}/${CURSOR_MANIFEST}`)).toBe(false);
 });
@@ -174,5 +181,6 @@ test("declining a Stow conflict still writes system prompts", async () => {
   expect(host.fileContents[`${home}/.zshrc`]).toBe("personal zshrc\n");
   expect(host.fileContents[`${home}/.pi/agent/APPEND_SYSTEM.md`]).toBe(prompt);
   expect(host.fileContents[`${home}/.codex/AGENTS.md`]).toBe(prompt);
+  expect(host.fileContents[`${home}/${ANTIGRAVITY_RULES}`]).toBe(prompt);
   expect(host.fileContents[`${home}/${CURSOR_RULE}`]).toBe(mirroredPrompt(CURSOR_RULE, prompt));
 });

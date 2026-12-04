@@ -2,11 +2,13 @@ import { join } from "node:path";
 import type { Host } from "@/types/host.ts";
 
 const cursorPlugin = ".cursor/plugins/local/dotfiles-system-prompt";
+const plainPrompt = (prompt: string) => prompt;
 const renderCursorRule = (prompt: string) => `---\nalwaysApply: true\n---\n\n${prompt}`;
 
 const systemPromptAdapters = [
-  { path: ".pi/agent/APPEND_SYSTEM.md", render: (prompt: string) => prompt },
-  { path: ".codex/AGENTS.md", render: (prompt: string) => prompt },
+  { path: ".pi/agent/APPEND_SYSTEM.md", render: plainPrompt },
+  { path: ".codex/AGENTS.md", render: plainPrompt },
+  { path: ".gemini/config/AGENTS.md", render: plainPrompt },
   {
     path: `${cursorPlugin}/rules/system-prompt.mdc`,
     render: renderCursorRule,

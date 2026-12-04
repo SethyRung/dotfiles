@@ -1,3 +1,7 @@
 {
-  "model": "Gemini 3.8 Flash (High)"
+  "altScreenMode": "always",
+  "model": "Gemini 4 Hydrogen (High)",
+  "showFeedbackSurvey": false,
+  "showTips": false,
+  "verbosity": "high"
 }

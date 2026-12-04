@@ -102,7 +102,7 @@ A live ASCII dashboard redraws as each step runs:
 
 Skills, pi packages, OMZ plugins, distro packages, and MCP are configured in `dotfiles.json`. Regular files at the destination are timestamp-backed-up then replaced; repo links are left; stale symlinks are replaced.
 
-Shared agent instructions live in [`src/consts/system-prompt.md`](src/consts/system-prompt.md). Edit that file, then run `dotfiles stow`. Bootstrap, Stow, and Sync write it to pi's `~/.pi/agent/APPEND_SYSTEM.md`, Codex's `~/.codex/AGENTS.md`, and Cursor's always-applied `~/.cursor/plugins/local/dotfiles-system-prompt/rules/system-prompt.mdc`, creating each file when it is missing. Cursor also gets a `.cursor-plugin/plugin.json` manifest in that plugin directory. These are generated files, not Stow templates or plugin symlinks. Codex loads this as global guidance alongside project instructions. Cursor keeps its built-in system prompt; the local plugin supplies the shared rule across projects in the editor and CLI. Restart Cursor or run **Developer: Reload Window**, then start a new Agent conversation; restart CLI sessions too. Check **Customize → Rules** for the plugin rule. Enterprise policy must allow local plugin imports. The old `~/.cursor/rules/system-prompt.mdc` is removed only if it still exactly matches the current generated prompt; edited or stale copies are preserved for manual review. A Codex `AGENTS.override.md` takes precedence over the shared guidance.
+Shared agent instructions live in [`src/consts/system-prompt.md`](src/consts/system-prompt.md). Edit that file, then run `dotfiles stow`. Bootstrap, Stow, and Sync write it to pi's `~/.pi/agent/APPEND_SYSTEM.md`, Codex's `~/.codex/AGENTS.md`, Antigravity's standalone `~/.gemini/config/AGENTS.md`, and Cursor's always-applied `~/.cursor/plugins/local/dotfiles-system-prompt/rules/system-prompt.mdc`, creating each file when it is missing. Cursor also gets a `.cursor-plugin/plugin.json` manifest in that plugin directory. These are generated files, not Stow templates or plugin symlinks. Codex loads this as global guidance alongside project instructions. Cursor keeps its built-in system prompt; the local plugin supplies the shared rule across projects in the editor and CLI. Restart Cursor or run **Developer: Reload Window**, then start a new Agent conversation; restart CLI sessions too. Check **Customize → Rules** for the plugin rule. Enterprise policy must allow local plugin imports. The old `~/.cursor/rules/system-prompt.mdc` is removed only if it still exactly matches the current generated prompt; edited or stale copies are preserved for manual review. A Codex `AGENTS.override.md` takes precedence over the shared guidance.
 
 ## Command reference
 
@@ -146,7 +146,7 @@ dotfiles doctor --json
 
 ### `dotfiles stow`
 
-Re-link `home/` into `$HOME` and `~/.local/bin/dotfiles`, then refresh MCP translations and the shared system prompt for pi, Codex, and Cursor. Prints a report of linked, backed-up, and skipped destinations.
+Re-link `home/` into `$HOME` and `~/.local/bin/dotfiles`, then refresh MCP translations and the shared system prompt for pi, Codex, Antigravity, and Cursor. Prints a report of linked, backed-up, and skipped destinations.
 
 Use `--dry-run` to preview changes without modifying the filesystem. Use it after editing Stowed config, or after moving the repo (run from the **new** location). Re-running is idempotent — already-correct links are left alone.
 
@@ -168,7 +168,7 @@ dotfiles clean --yes
 
 ### `dotfiles sync`
 
-Sync config: `git pull --ff-only`, relink `~/.local/bin/dotfiles`, re-Stow `home/`, refresh MCP translations and the shared system prompt for pi, Codex, and Cursor. Prints the Stow report along with the sync summary.
+Sync config: `git pull --ff-only`, relink `~/.local/bin/dotfiles`, re-Stow `home/`, refresh MCP translations and the shared system prompt for pi, Codex, Antigravity, and Cursor. Prints the Stow report along with the sync summary.
 
 Use `--dry-run` to preview the Stow report and PATH relink without pulling or writing.
 
@@ -285,7 +285,7 @@ The maintainer edits config in this repo (anything under `home/`, `dotfiles.json
 dotfiles sync
 ```
 
-pulls the repo fast-forward only, re-Stows `home/` into `$HOME`, refreshes MCP translations into pi, Cursor, OpenCode, Grok, and Codex, and mirrors the shared system prompt to pi, Codex, and Cursor. Never installs missing pi packages — that stays `init`.
+pulls the repo fast-forward only, re-Stows `home/` into `$HOME`, refreshes MCP translations into pi, Cursor, OpenCode, Grok, and Codex, and mirrors the shared system prompt to pi, Codex, Antigravity, and Cursor. Never installs missing pi packages — that stays `init`.
 
 ## Troubleshooting
 
